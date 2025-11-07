@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Glowify Salon — Modern Salon SaaS</title>
+    <meta
+      name="description"
+      content="Glowify — salon management SaaS landing. Modern, responsive, with dropdowns and rich sections."
+    />
+
+    <!-- Tailwind (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brandFrom: "#4f46e5" /* indigo-600 */,
+              brandTo: "#8b5cf6" /* violet-500 */,
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --muted: #6b7280;
+      }
+      body {
+        font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Playfair Display", "Poppins", serif;
+      }
+      /* subtle scrollbar for large desktops */
+      ::-webkit-scrollbar {
+        height: 8px;
+        width: 8px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.08);
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body
+    class="antialiased text-gray-800 bg-gradient-to-b from-white to-gray-50"
+  >
+    <!-- Top bar -->
+    <div
+      class="bg-gradient-to-r from-[var(--brand-from,#4f46e5)] to-[var(--brand-to,#8b5cf6)] text-white"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-2 text-sm flex justify-between items-center"
+      >
+        <div class="flex items-center gap-4">
+          <span class="font-semibold">Glowify</span>
+          <span class="opacity-90">— Salon management that sparkles ✨</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="hidden sm:flex items-center gap-3">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 10h4l3 10h4l3-10h4"
+              />
+            </svg>
+            <span class="text-xs">Free 14-day trial — no card required</span>
+          </div>
+          <a
+            href="#pricing"
+            class="bg-white text-[var(--brand-from,#4f46e5)] px-3 py-1 rounded-md text-sm font-semibold"
+            >Start free</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between"
+      >
+        <a href="#" class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-tr from-[var(--brand-from,#4f46e5)] to-[var(--brand-to,#8b5cf6)] flex items-center justify-center text-white font-bold"
+          >
+            G
+          </div>
+          <div>
+            <div class="text-lg font-semibold">Glowify Salon</div>
+            <div class="text-xs text-gray-400 -mt-1">Beauty made efficient</div>
+          </div>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden lg:flex items-center gap-6">
+          <!-- Solutions -->
+          <div class="relative group">
+            <button
+              class="flex items-center gap-2 py-2 px-3 hover:text-gray-900"
+            >
+              Solutions
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 011.08 1.04l-4.25 4.25a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </button>
+            <div
+              class="absolute left-0 mt-2 w-64 bg-white border rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all"
+            >
+              <div class="p-4 grid grid-cols-1 gap-3">
+                <a href="#" class="p-2 rounded hover:bg-gray-50"
+                  >For Stylists — Solo & freelancers</a
+                >
+                <a href="#" class="p-2 rounded hover:bg-gray-50"
+                  >For Salons — Multi-stylist teams</a
+                >
+                <a href="#" class="p-2 rounded hover:bg-gray-50"
+                  >For Spas — Appointments & packages</a
+                >
+                <a href="#" class="p-2 rounded hover:bg-gray-50"
+                  >For Clinics — Intake & records</a
+                >
+                <a href="#" class="p-2 rounded hover:bg-gray-50"
+                  >Enterprise — SLA & integrations</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Resources -->
+          <div class="relative group">
+            <button
+              class="flex items-center gap-2 py-2 px-3 hover:text-gray-900"
+            >
+              Resources
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 011.08 1.04l-4.25 4.25a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </button>
+            <div
+              class="absolute left-0 mt-2 w-64 bg-white border rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all"
+            >
+              <div class="p-4 grid grid-cols-1 gap-3">
+                <a href="#" class="p-2 rounded hover:bg-gray-50"
+                  >Blog — Tips & trends</a
+                >
+                <a href="#" class="p-2 rounded hover:bg-gray-50">Help Center</a>
+                <a href="#" class="p-2 rounded hover:bg-gray-50"
+                  >Guides & templates</a
+                >
+                <a href="#" class="p-2 rounded hover:bg-gray-50"
+                  >Events & webinars</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Company -->
+          <div class="relative group">
+            <button
+              class="flex items-center gap-2 py-2 px-3 hover:text-gray-900"
+            >
+              Company
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 011.08 1.04l-4.25 4.25a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </button>
+            <div
+              class="absolute left-0 mt-2 w-64 bg-white border rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all"
+            >
+              <div class="p-4 grid grid-cols-1 gap-3">
+                <a href="#about" class="p-2 rounded hover:bg-gray-50"
+                  >About Us</a
+                >
+                <a href="#careers" class="p-2 rounded hover:bg-gray-50"
+                  >Careers</a
+                >
+                <a href="#press" class="p-2 rounded hover:bg-gray-50">Press</a>
+                <a href="#" class="p-2 rounded hover:bg-gray-50">Partners</a>
+                <a href="#" class="p-2 rounded hover:bg-gray-50"
+                  >Security & privacy</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Support -->
+          <div class="relative group">
+            <button
+              class="flex items-center gap-2 py-2 px-3 hover:text-gray-900"
+            >
+              Support
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 011.08 1.04l-4.25 4.25a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </button>
+            <div
+              class="absolute left-0 mt-2 w-64 bg-white border rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all"
+            >
+              <div class="p-4 grid grid-cols-1 gap-3">
+                <a href="#" class="p-2 rounded hover:bg-gray-50"
+                  >Contact Support</a
+                >
+                <a href="#" class="p-2 rounded hover:bg-gray-50">Status</a>
+                <a href="#" class="p-2 rounded hover:bg-gray-50">Live chat</a>
+                <a href="#" class="p-2 rounded hover:bg-gray-50">API docs</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- More -->
+          <div class="relative group">
+            <button
+              class="flex items-center gap-2 py-2 px-3 hover:text-gray-900"
+            >
+              More
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 011.08 1.04l-4.25 4.25a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </button>
+            <div
+              class="absolute left-0 mt-2 w-64 bg-white border rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all"
+            >
+              <div class="p-4 grid grid-cols-1 gap-3">
+                <a href="#" class="p-2 rounded hover:bg-gray-50">Affiliates</a>
+                <a href="#" class="p-2 rounded hover:bg-gray-50">Newsletter</a>
+                <a href="#" class="p-2 rounded hover:bg-gray-50"
+                  >Integrations</a
+                >
+                <a href="#" class="p-2 rounded hover:bg-gray-50"
+                  >Customer stories</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <a href="#login" class="px-4 py-2 rounded-md text-sm">Login</a>
+          <a
+            href="#pricing"
+            class="px-4 py-2 rounded-md bg-gradient-to-tr from-[var(--brand-from,#4f46e5)] to-[var(--brand-to,#8b5cf6)] text-white text-sm"
+            >Get Started</a
+          >
+        </nav>
+
+        <!-- Mobile menu button -->
+        <div class="lg:hidden">
+          <button
+            id="mobileOpen"
+            aria-label="Open menu"
+            class="p-2 rounded-md border"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile slide-over menu -->
+      <div
+        id="mobilePanel"
+        class="fixed inset-0 z-50 bg-black bg-opacity-40 hidden"
+      >
+        <div
+          class="absolute right-0 top-0 w-80 h-full bg-white shadow-xl p-6 overflow-auto"
+        >
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-9 h-9 rounded-full bg-gradient-to-tr from-[var(--brand-from,#4f46e5)] to-[var(--brand-to,#8b5cf6)] flex items-center justify-center text-white"
+              >
+                G
+              </div>
+              <div class="font-semibold">Glowify Salon</div>
+            </div>
+            <button id="mobileClose" class="p-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div class="mt-6 space-y-4">
+            <!-- Each group with collapsible sublinks -->
+            <details class="p-2 border rounded">
+              <summary class="font-semibold">Solutions</summary>
+              <div class="mt-2 pl-3 flex flex-col gap-2">
+                <a href="#">For Stylists</a>
+                <a href="#">For Salons</a>
+                <a href="#">For Spas</a>
+                <a href="#">For Clinics</a>
+                <a href="#">Enterprise</a>
+              </div>
+            </details>
+
+            <details class="p-2 border rounded">
+              <summary class="font-semibold">Resources</summary>
+              <div class="mt-2 pl-3 flex flex-col gap-2">
+                <a href="#">Blog</a>
+                <a href="#">Help Center</a>
+                <a href="#">Guides</a>
+                <a href="#">Webinars</a>
+              </div>
+            </details>
+
+            <details class="p-2 border rounded">
+              <summary class="font-semibold">Company</summary>
+              <div class="mt-2 pl-3 flex flex-col gap-2">
+                <a href="#about">About</a>
+                <a href="#careers">Careers</a>
+                <a href="#press">Press</a>
+                <a href="#">Partners</a>
+              </div>
+            </details>
+
+            <details class="p-2 border rounded">
+              <summary class="font-semibold">Support</summary>
+              <div class="mt-2 pl-3 flex flex-col gap-2">
+                <a href="#">Contact Support</a>
+                <a href="#">Status</a>
+                <a href="#">Live chat</a>
+                <a href="#">API docs</a>
+              </div>
+            </details>
+
+            <a
+              href="#pricing"
+              class="block mt-4 px-4 py-2 rounded bg-gradient-to-tr from-[var(--brand-from,#4f46e5)] to-[var(--brand-to,#8b5cf6)] text-white text-center"
+              >Get Started</a
+            >
+          </div>
+
+          <div class="mt-6 text-sm text-gray-500">
+            © <span id="yearMobile"></span> Glowify
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <section
+        class="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center"
+      >
+        <div>
+          <h1 class="text-4xl md:text-5xl font-bold leading-tight">
+            Salon management that keeps your chairs full and clients smiling
+          </h1>
+          <p class="mt-4 text-gray-600 max-w-xl">
+            Glowify brings appointments, staff schedules, payments and client
+            management into one beautiful, easy-to-use platform designed for
+            modern salons and spas.
+          </p>
+
+          <div class="mt-6 flex gap-3">
+            <a
+              href="#pricing"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-gradient-to-tr from-[var(--brand-from,#4f46e5)] to-[var(--brand-to,#8b5cf6)] text-white font-semibold shadow"
+              >Start free trial</a
+            >
+            <a href="#features" class="px-6 py-3 rounded-md border"
+              >Explore features</a
+            >
+          </div>
+
+          <div class="mt-8 grid grid-cols-2 gap-4 text-sm">
+            <div class="p-4 bg-white border rounded-lg">
+              <div class="font-semibold">Easy Online Booking</div>
+              <div class="text-gray-500 mt-1">
+                Calendar sync & client self-booking
+              </div>
+            </div>
+            <div class="p-4 bg-white border rounded-lg">
+              <div class="font-semibold">Automated Reminders</div>
+              <div class="text-gray-500 mt-1">
+                Reduce no-shows with SMS & email
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div
+            class="rounded-2xl p-6 shadow-2xl bg-gradient-to-tr from-white to-indigo-50"
+          >
+            <div
+              class="h-80 rounded-lg bg-gradient-to-br from-[var(--brand-from,#4f46e5)] to-[var(--brand-to,#8b5cf6)] flex items-center justify-center text-white text-center p-6"
+            >
+              <div>
+                <div class="text-xl font-semibold">Dashboard preview</div>
+                <div class="text-sm mt-2 opacity-90">
+                  Appointments • Revenue • Staff
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-3 gap-3">
+              <div class="p-3 bg-white border rounded">
+                Clients<br /><span class="font-bold">1,254</span>
+              </div>
+              <div class="p-3 bg-white border rounded">
+                Bookings<br /><span class="font-bold">3,402</span>
+              </div>
+              <div class="p-3 bg-white border rounded">
+                Revenue<br /><span class="font-bold">$12.8k</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- subtle floating card -->
+          <div
+            class="absolute -right-6 -bottom-6 w-44 p-4 bg-white border rounded-lg shadow-lg"
+          >
+            <div class="text-xs text-gray-500">Trusted by</div>
+            <div class="mt-2 flex items-center gap-2">
+              <div class="w-8 h-8 bg-gray-100 rounded"></div>
+              <div class="w-8 h-8 bg-gray-100 rounded"></div>
+              <div class="w-8 h-8 bg-gray-100 rounded"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="max-w-7xl mx-auto px-6 py-12">
+        <h2 class="text-2xl font-semibold text-center">
+          Powerful features, simple workflows
+        </h2>
+        <p class="text-center text-gray-600 mt-2">
+          Built for beauty, engineered for efficiency.
+        </p>
+
+        <div class="mt-8 grid md:grid-cols-3 gap-6">
+          <div class="p-6 bg-white border rounded-lg">
+            <div class="font-semibold">All-in-one Calendar</div>
+            <div class="text-gray-500 mt-2">
+              Drag & drop scheduling, buffers and multi-stylist support.
+            </div>
+          </div>
+          <div class="p-6 bg-white border rounded-lg">
+            <div class="font-semibold">Client CRM</div>
+            <div class="text-gray-500 mt-2">
+              Client notes, purchase history and preferences in one place.
+            </div>
+          </div>
+          <div class="p-6 bg-white border rounded-lg">
+            <div class="font-semibold">Payments & POS</div>
+            <div class="text-gray-500 mt-2">
+              Fast checkout, tips, packages and invoices.
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 grid md:grid-cols-2 gap-6">
+          <div class="p-6 bg-white border rounded-lg">
+            <div class="font-semibold">Marketing Tools</div>
+            <div class="text-gray-500 mt-2">
+              Automated campaigns, gift cards, and referral tracking.
+            </div>
+          </div>
+          <div class="p-6 bg-white border rounded-lg">
+            <div class="font-semibold">Reports & Insights</div>
+            <div class="text-gray-500 mt-2">
+              Revenue, staff performance and booking trends.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services (longer section) -->
+      <section
+        id="services"
+        class="bg-gradient-to-b from-indigo-50 to-white py-12"
+      >
+        <div class="max-w-7xl mx-auto px-6">
+          <h2 class="text-2xl font-semibold text-center">
+            Services we support
+          </h2>
+          <p class="text-center text-gray-600 mt-2">
+            From hair salons to medical aesthetics — flexible service types and
+            pricing.
+          </p>
+
+          <div class="mt-8 grid md:grid-cols-3 gap-6">
+            <div class="p-6 bg-white border rounded-lg">
+              <div class="font-semibold">Hair Styling</div>
+              <div class="text-gray-500 mt-2">
+                Packages, add-ons and custom duration per stylist.
+              </div>
+            </div>
+            <div class="p-6 bg-white border rounded-lg">
+              <div class="font-semibold">Nail & Beauty</div>
+              <div class="text-gray-500 mt-2">
+                Service bundles, supplies tracking, and POS add-ons.
+              </div>
+            </div>
+            <div class="p-6 bg-white border rounded-lg">
+              <div class="font-semibold">Spa & Massage</div>
+              <div class="text-gray-500 mt-2">
+                Room scheduling, therapist assignments and packages.
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 grid md:grid-cols-3 gap-6">
+            <div class="p-6 bg-white border rounded-lg">
+              <div class="font-semibold">Aesthetics Clinics</div>
+              <div class="text-gray-500 mt-2">
+                Intake forms, medical notes and appointment prep.
+              </div>
+            </div>
+            <div class="p-6 bg-white border rounded-lg">
+              <div class="font-semibold">Workshops & Courses</div>
+              <div class="text-gray-500 mt-2">
+                Ticketing, limits and reminders for students.
+              </div>
+            </div>
+            <div class="p-6 bg-white border rounded-lg">
+              <div class="font-semibold">Retail & Inventory</div>
+              <div class="text-gray-500 mt-2">
+                Stock levels, reorder alerts, and bundled offers.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="pricing" class="max-w-7xl mx-auto px-6 py-12">
+        <h2 class="text-2xl font-semibold text-center">
+          Simple pricing for salons of all sizes
+        </h2>
+        <p class="text-center text-gray-600 mt-2">
+          Transparent plans — upgrade when you’re ready.
+        </p>
+
+        <div class="mt-8 grid md:grid-cols-3 gap-6">
+          <div class="p-6 border rounded-lg text-center">
+            <div class="text-sm uppercase text-gray-500">Starter</div>
+            <div class="text-3xl font-bold mt-3">
+              $12<span class="text-base">/mo</span>
+            </div>
+            <ul class="mt-4 text-sm text-gray-600 space-y-2">
+              <li>1 location</li>
+              <li>Up to 3 staff</li>
+              <li>Email support</li>
+            </ul>
+            <a
+              href="#"
+              class="mt-6 inline-block px-4 py-2 bg-white border rounded-md"
+              >Start</a
+            >
+          </div>
+
+          <div
+            class="p-6 border-2 border-[var(--brand-from,#4f46e5)] rounded-lg text-center shadow-lg"
+          >
+            <div class="text-sm uppercase text-gray-500">Pro</div>
+            <div class="text-3xl font-bold mt-3">
+              $39<span class="text-base">/mo</span>
+            </div>
+            <ul class="mt-4 text-sm text-gray-600 space-y-2">
+              <li>Unlimited appointments</li>
+              <li>Advanced reminders</li>
+              <li>SMS & Email</li>
+            </ul>
+            <a
+              href="#"
+              class="mt-6 inline-block px-4 py-2 bg-gradient-to-tr from-[var(--brand-from,#4f46e5)] to-[var(--brand-to,#8b5cf6)] text-white rounded-md"
+              >Get started</a
+            >
+          </div>
+
+          <div class="p-6 border rounded-lg text-center">
+            <div class="text-sm uppercase text-gray-500">Enterprise</div>
+            <div class="text-3xl font-bold mt-3">Custom</div>
+            <ul class="mt-4 text-sm text-gray-600 space-y-2">
+              <li>Multi-location</li>
+              <li>Priority support</li>
+              <li>Custom integrations</li>
+            </ul>
+            <a
+              href="#contact"
+              class="mt-6 inline-block px-4 py-2 bg-white border rounded-md"
+              >Contact us</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials long -->
+      <section id="testimonials" class="max-w-7xl mx-auto px-6 py-12">
+        <h2 class="text-2xl font-semibold text-center">
+          Loved by salon owners
+        </h2>
+        <p class="text-center text-gray-600 mt-2">
+          Hear from salons using Glowify to grow their business.
+        </p>
+
+        <div class="mt-8 grid md:grid-cols-3 gap-6">
+          <div class="p-6 border rounded-lg">
+            <div class="font-semibold">"We grew bookings by 40%"</div>
+            <div class="text-sm text-gray-600 mt-2">
+              — Liza, CEO of Bloom Studio
+            </div>
+          </div>
+          <div class="p-6 border rounded-lg">
+            <div class="font-semibold">"Staff love the scheduling tool"</div>
+            <div class="text-sm text-gray-600 mt-2">— Marco, Salon Manager</div>
+          </div>
+          <div class="p-6 border rounded-lg">
+            <div class="font-semibold">"Top-notch support"</div>
+            <div class="text-sm text-gray-600 mt-2">— Amina, Spa Owner</div>
+          </div>
+        </div>
+
+        <div class="mt-8 text-center">
+          <a href="#" class="px-5 py-3 rounded-md border">Read more stories</a>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="max-w-7xl mx-auto px-6 py-12 bg-white border-t">
+        <h2 class="text-2xl font-semibold text-center">
+          Frequently asked questions
+        </h2>
+        <div class="mt-6 grid md:grid-cols-2 gap-6">
+          <details class="p-4 border rounded">
+            <summary class="font-semibold">Do you offer a trial?</summary>
+            <div class="mt-2 text-gray-600">
+              Yes — 14-day free trial, no card required.
+            </div>
+          </details>
+          <details class="p-4 border rounded">
+            <summary class="font-semibold">
+              Can I customize appointment lengths?
+            </summary>
+            <div class="mt-2 text-gray-600">
+              Yes — custom durations, buffers, and add-ons per service.
+            </div>
+          </details>
+          <details class="p-4 border rounded">
+            <summary class="font-semibold">
+              Do you support multiple locations?
+            </summary>
+            <div class="mt-2 text-gray-600">
+              Yes — Enterprise plans support multi-location management.
+            </div>
+          </details>
+          <details class="p-4 border rounded">
+            <summary class="font-semibold">
+              What payment processors do you support?
+            </summary>
+            <div class="mt-2 text-gray-600">
+              We integrate with Stripe and major local payment gateways.
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Contact / CTA long -->
+      <section id="contact" class="max-w-4xl mx-auto px-6 py-12 text-center">
+        <h2 class="text-2xl font-semibold">Ready to try Glowify?</h2>
+        <p class="text-gray-600 mt-2">
+          Start your free trial or book a personalized demo with our team.
+        </p>
+
+        <form class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <input
+            type="text"
+            placeholder="Full name"
+            class="sm:col-span-1 p-3 border rounded-md"
+          />
+          <input
+            type="email"
+            placeholder="Email address"
+            class="sm:col-span-1 p-3 border rounded-md"
+          />
+          <button
+            class="sm:col-span-1 p-3 rounded-md bg-gradient-to-tr from-[var(--brand-from,#4f46e5)] to-[var(--brand-to,#8b5cf6)] text-white"
+          >
+            Start free trial
+          </button>
+        </form>
+
+        <div class="mt-6 text-sm text-gray-500">
+          Or <a href="#" class="underline">book a demo</a> with our experts.
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-12">
+      <div class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-6">
+        <div>
+          <div class="text-lg font-semibold">Glowify Salon</div>
+          <div class="text-sm text-gray-300 mt-2">
+            Beautiful tools for modern salons. Manage bookings, clients and
+            payments with ease.
+          </div>
+        </div>
+
+        <div class="text-sm text-gray-300">
+          <div class="font-semibold">Product</div>
+          <div class="mt-2 flex flex-col gap-2">
+            <a href="#" class="hover:underline">Features</a>
+            <a href="#" class="hover:underline">Pricing</a>
+            <a href="#" class="hover:underline">Integrations</a>
+          </div>
+        </div>
+
+        <div class="text-sm text-gray-300">
+          <div class="font-semibold">Company</div>
+          <div class="mt-2 flex flex-col gap-2">
+            <a href="#" class="hover:underline">About</a>
+            <a href="#" class="hover:underline">Careers</a>
+            <a href="#" class="hover:underline">Contact</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 py-4">
+        <div
+          class="max-w-7xl mx-auto px-6 flex items-center justify-between text-sm text-gray-400"
+        >
+          <div>© <span id="year"></span> Glowify — All rights reserved.</div>
+          <div class="flex gap-4">
+            <a href="#" class="hover:underline">Privacy</a>
+            <a href="#" class="hover:underline">Terms</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.getElementById("yearMobile").textContent =
+        new Date().getFullYear();
+
+      // Mobile panel toggles
+      const mobileOpen = document.getElementById("mobileOpen");
+      const mobilePanel = document.getElementById("mobilePanel");
+      const mobileClose = document.getElementById("mobileClose");
+      mobileOpen.addEventListener("click", () =>
+        mobilePanel.classList.remove("hidden")
+      );
+      mobileClose.addEventListener("click", () =>
+        mobilePanel.classList.add("hidden")
+      );
+      mobilePanel.addEventListener("click", (e) => {
+        if (e.target === mobilePanel) mobilePanel.classList.add("hidden");
+      });
+
+      // Accessibility: close dropdowns on Escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          // close mobile
+          if (!mobilePanel.classList.contains("hidden"))
+            mobilePanel.classList.add("hidden");
+        }
+      });
+    </script>
+  </body>
+</html>
